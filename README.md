@@ -1,17 +1,19 @@
-# Implementação e Configuração de VPN Própria
+# Implementação de Servidor VPN Gateway com WireGuard e Linux
 
-Projeto prático desenvolvido com foco em privacidade de dados, criptografia de tráfego e segurança de conexão em redes.
+Projeto prático de infraestrutura e cibersegurança voltado para a criação de um túnel criptografado (VPN), acesso remoto seguro e hardening de rede com firewall.
 
 ## 🎯 Objetivo do Projeto
-Configurar e testar uma Rede Privada Virtual (VPN) funcional para proteger a navegação, ocultar o endereço IP original e aplicar na prática conceitos de segurança da informação.
+Implementar e validar um gateway VPN funcional em ambiente virtualizado, garantindo criptografia de tráfego, controle rigoroso de portas e comunicação segura entre cliente e servidor.
 
-## 🛠️ Tecnologias e Conceitos Aplicados
-* **Segurança de Rede:** Criação de túnel criptografado para proteção de dados em trânsito.
-* **Configuração Técnica:** Implementação de servidor/cliente VPN, testes de conectividade e validação de alteração de IP.
-* **Privacidade Digital:** Prevenção contra interceptação de tráfego em redes públicas ou inseguras.
+## 🛠️ Tecnologias e Ferramentas Utilizadas
+* **Sistema Operacional:** Debian GNU/Linux 13 (ambiente virtualizado via Oracle VirtualBox).
+* **Protocolo VPN:** WireGuard (`wg0` configurado na porta `51820/udp`).
+* **Acesso Remoto:** SSH (`ssh`) para administração segura do servidor gateway.
+* **Segurança e Firewall:** UFW (*Uncomplicated Firewall*) ativo, com regras restritivas liberando apenas SSH (`22/tcp`) e WireGuard (`51820/udp`).
 
-## ✅ Resultados Obtidos
-* Conexão estabelecida com sucesso e tráfego criptografado.
-* Validação prática de segurança e privacidade de rede.
+## ✅ Resultados e Validação Técnica
+* **Túnel VPN Ativo:** Handshake estabelecido com sucesso (`latest handshake: Now`) e tráfego bidirecional validado (`3.22 MiB` recebidos / `19.29 MiB` enviados).
+* **Endereçamento Virtual:** Atribuição de IP interno dedicado (`10.8.0.2/32`) para o peer autenticado por chaves criptográficas.
+* **Firewall Operacional:** Regras de filtragem aplicadas para IPv4 e IPv6, bloqueando conexões não autorizadas.
 
-
+## 📸 Evidência de Funcionamento
